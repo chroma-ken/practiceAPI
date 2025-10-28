@@ -1,0 +1,56 @@
+<div class="container">
+  <table class="table" style="margin: auto; width: 700px; margin-top: 50px;">
+    <tr>
+      <th colspan="2" style="text-align: center;">
+        <h1>Weather App 🌤</h1>
+      </th>
+    </tr>
+    <tr>
+      <td style="width: 80%;">
+        <input [(ngModel)]="city" placeholder="Enter city name" class="form-control" />
+      </td>
+      <td style="width: 20%;">
+        <button style="width: 100%;" (click)="getWeather()" class="btn btn-primary">
+          Get Weather
+        </button>
+      </td>
+    </tr>
+
+    <tr *ngIf="weatherData">
+      <td colspan="2" style="text-align: center; margin-top: 20px;">
+        <h2>{{ weatherData.location.name }}, {{ weatherData.location.country }}</h2>
+        <p>Temperature: {{ weatherData.current.temperature }} °C</p>
+        <p>Condition: {{ weatherData.current.weather_descriptions[0] }}</p>
+        <img [src]="weatherData.current.weather_icons[0]" alt="Weather icon" />
+        <br /><br />
+        <button class="btn btn-success" (click)="addLocation()">Add Location</button>
+      </td>
+    </tr>
+
+    <tr *ngIf="errorMessage">
+      <td colspan="2" style="color: red; text-align: center;">
+        {{ errorMessage }}
+      </td>
+    </tr>
+  </table>
+
+  <div *ngIf="savedLocations.length > 0" style="margin-top: 40px; text-align: center;">
+    <h2>Saved Locations</h2>
+    <table class="table" style="margin: auto; width: 700px;">
+      <tr>
+        <th>City</th>
+        <th>Temperature</th>
+        <th>Condition</th>
+        <th>Action</th>
+      </tr>
+      <tr *ngFor="let loc of savedLocations; let i = index">
+        <td>{{ loc.location.name }}, {{ loc.location.country }}</td>
+        <td>{{ loc.current.temperature }} °C</td>
+        <td>{{ loc.current.weather_descriptions[0] }}</td>
+        <td>
+          <button class="btn btn-danger btn-sm" (click)="deleteLocation(i)">Delete</button>
+        </td>
+      </tr>
+    </table>
+  </div>
+</div>
